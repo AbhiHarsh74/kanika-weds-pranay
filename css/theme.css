@@ -94,3 +94,23 @@ body { color: #fff6e8; }
 #events .note { border-color: rgba(232, 189, 106, .4); }
 #story .ph, #gallery .ph, #location .map { border-radius: 24px; overflow: hidden; border: 0; }
 #story .ph.arch { border-radius: 999px 999px 24px 24px; }
+
+/* RSVP: plain, like the closing page of a printed card */
+#rsvp > .wrap {
+  display: flex; flex-direction: column; align-items: center; text-align: center;
+  background: radial-gradient(closest-side, rgba(8,18,34,.8), rgba(8,18,34,.55) 65%, transparent);
+  box-shadow: none; border-radius: 0; -webkit-backdrop-filter: none; backdrop-filter: none;
+  padding: 64px 12px;
+}
+#rsvp .row { order: 1; margin: 8px 0 40px; }
+#rsvp .call { order: 2; margin: 0 0 16px; font: italic 300 1.3rem "Cormorant Garamond", serif; }
+#rsvp .contacts { order: 3; gap: 0; margin: 0; flex-wrap: nowrap; }
+#rsvp .contact { flex: 0 1 auto; max-width: none; border: 0; border-radius: 0; padding: 0 18px; }
+#rsvp .contact + .contact { border-left: 1px solid rgba(232,189,106,.5); }
+#rsvp .contact h3 { font-size: 1.35rem; }
+#rsvp .contact a { font-size: .95rem; white-space: nowrap; }
+#rsvp .btn { background: #e8bd6a; border: 0; border-radius: 40px; padding: 15px 34px; color: #2b1508; text-shadow: none; }
+@media (max-width: 380px) {
+  #rsvp .contacts { flex-direction: column; gap: 14px; }
+  #rsvp .contact + .contact { border: 0; }
+}
