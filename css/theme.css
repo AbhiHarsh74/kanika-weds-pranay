@@ -1,5 +1,6 @@
 /* Shiv Parvati theme. Load last. */
-html, body { background: #06263d; }
+html { background: #06263d !important; }
+body { background: transparent !important; }
 body { color: #fff6e8; }
 
 .sky { position: fixed; inset: 0; z-index: -1; overflow: hidden; }
@@ -33,7 +34,7 @@ body { color: #fff6e8; }
 #story, #location, #gallery, #rsvp { padding-left: 14px; padding-right: 14px; }
 #story :is(h2, h3, p), #location :is(h2, h3, p), #gallery :is(h2, p), #rsvp :is(h2, h3, p, .btn), #top :is(h1, p, b, small, span, .btn), footer small { color: #fff6e8; }
 #story h2, #location h2, #gallery h2, #rsvp h2, #top .om { color: #ffd98a; }
-#events { background: linear-gradient(rgba(74,15,34,.82), rgba(46,8,21,.78)); }
+#events { background: linear-gradient(rgba(74,15,34,.68), rgba(46,8,21,.68)); }
 
 @media (prefers-reduced-motion: reduce) {
   .mist { animation: none; }
@@ -66,3 +67,30 @@ body { color: #fff6e8; }
 }
 #top #count span { font-size: clamp(1.5rem, 7vw, 2.2rem); line-height: 1.1; }
 #top #count small { font-size: clamp(.55rem, 2.3vw, .7rem); letter-spacing: .06em; }
+
+/* Soft edges: must stay at the end of this file */
+/* 1. Landing image melts into the next one */
+#top { background: transparent; }
+#top #heroBg, #top::after {
+  -webkit-mask-image: linear-gradient(#000 55%, transparent);
+  mask-image: linear-gradient(#000 55%, transparent);
+}
+
+/* 2. Panels and timeline: no hard lines or edges */
+#story > .wrap, #location > .wrap, #gallery > .wrap, #rsvp > .wrap {
+  border: 0; border-radius: 40px;
+  background: rgba(5, 30, 52, .55);
+  box-shadow: 0 0 50px 24px rgba(5, 30, 52, .55);
+}
+#story, #location, #gallery, #rsvp { padding-top: 72px; padding-bottom: 72px; }
+#events { background: linear-gradient(transparent, rgba(60,14,30,.7) 14%, rgba(60,14,30,.7) 86%, transparent); }
+#events::before { display: none; }
+#events .timeline-card {
+  outline: 0; border-radius: 48px 48px 28px 28px;
+  background: rgba(255, 246, 232, .9);
+  box-shadow: 0 10px 40px rgba(0, 0, 0, .25);
+}
+#events .timeline-node { border-width: 1px; box-shadow: 0 0 24px rgba(232, 189, 106, .45); }
+#events .note { border-color: rgba(232, 189, 106, .4); }
+#story .ph, #gallery .ph, #location .map { border-radius: 24px; overflow: hidden; border: 0; }
+#story .ph.arch { border-radius: 999px 999px 24px 24px; }
