@@ -1,0 +1,155 @@
+/* Styles for the #events section. Load after style.css */
+#events {
+  --wine: #4a0f22;
+  --wine-deep: #2e0815;
+  --gold: #e8bd6a;
+  --marigold: #f28c28;
+  --ivory: #fff6e8;
+  --serif: "Cormorant Garamond", Georgia, serif;
+  position: relative;
+  padding: 96px 20px 80px;
+  color: var(--ivory);
+  text-align: center;
+  background: radial-gradient(ellipse at 50% 0, #76203a, var(--wine) 45%, var(--wine-deep));
+}
+
+/* Marigold toran (garland) across the top */
+#events::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 30px;
+  background:
+    radial-gradient(circle at 50% 8px, var(--marigold) 0 8px, transparent 9px) 0 0 / 32px 100%,
+    radial-gradient(circle at 50% 20px, #ffc23d 0 6px, transparent 7px) 16px 0 / 32px 100%;
+}
+
+#events .wrap { max-width: 860px; margin: 0 auto; }
+
+#events .title {
+  text-align: center;
+  margin: 0 0 12px;
+  font: 500 clamp(2.4rem, 7vw, 3.8rem)/1.1 var(--serif);
+  color: var(--gold);
+}
+
+#events .sub {
+  max-width: 34rem;
+  margin: 0 auto 56px;
+  line-height: 1.7;
+  color: var(--ivory);
+}
+
+#events .wedding-timeline { position: relative; }
+
+/* Gold thread joining the events */
+#events .wedding-timeline::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 60px;
+  left: 50%;
+  width: 2px;
+  transform: translateX(-50%);
+  background: linear-gradient(transparent, var(--gold) 8%, var(--gold) 92%, transparent);
+}
+
+#events .timeline-item {
+  display: grid;
+  grid-template-columns: 1fr 64px 1fr;
+  gap: 20px;
+  align-items: center;
+  margin-bottom: 28px;
+}
+
+#events .timeline-node {
+  grid-area: 1 / 2;
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  font-size: 1.7rem;
+  background: var(--wine-deep);
+  border: 2px solid var(--gold);
+  box-shadow: 0 0 0 6px rgba(232, 189, 106, .18);
+}
+
+/* Arched, jharokha-style cards */
+#events .timeline-card {
+  grid-area: 1 / 1;
+  padding: 36px 22px 22px;
+  border-radius: 120px 120px 16px 16px;
+  background: var(--ivory);
+  color: #4a1a28;
+  outline: 1px solid var(--gold);
+  outline-offset: -8px;
+  box-shadow: 0 16px 32px rgba(0, 0, 0, .3);
+  transition: transform .3s, box-shadow .3s;
+}
+
+#events .timeline-item:nth-child(even) .timeline-card { grid-area: 1 / 3; }
+
+#events .timeline-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 22px 40px rgba(0, 0, 0, .4);
+}
+
+#events .timeline-time {
+  font: 500 1.15rem var(--serif);
+  color: #a94f0b;
+}
+
+#events .timeline-card h3 {
+  margin: 4px 0 6px;
+  font: 500 1.7rem/1.2 var(--serif);
+  color: var(--wine);
+}
+
+#events .timeline-card p { font-family: "Jost", sans-serif; margin: 0; line-height: 1.6; }
+
+#events .timeline-end {
+  position: relative;
+  padding-top: 20px;
+  font: 500 clamp(1.6rem, 5vw, 2.2rem) var(--serif);
+  color: var(--gold);
+}
+
+#events .note {
+  display: inline-block;
+  margin: 36px 0 0;
+  padding: 12px 26px;
+  border: 1px solid var(--gold);
+  border-radius: 40px;
+  color: var(--ivory);
+}
+
+/* Phones: each icon sits above its card */
+@media (max-width: 640px) {
+  #events .wedding-timeline::before { top: 30px; }
+  #events .timeline-item {
+    grid-template-columns: 1fr;
+    justify-items: center;
+    gap: 0;
+  }
+  #events .timeline-node { grid-area: 1 / 1; z-index: 1; margin-bottom: -20px; }
+  #events .timeline-item .timeline-card,
+  #events .timeline-item:nth-child(even) .timeline-card {
+    grid-area: 2 / 1;
+    position: relative;
+    width: 100%;
+    box-sizing: border-box;
+  }
+  #events .timeline-end { background: var(--wine-deep); border-radius: 16px; padding: 18px 12px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #events .timeline-card { transition: none; }
+}
+
+/* RSVP family contacts */
+#rsvp .contacts { display: flex; flex-wrap: wrap; justify-content: center; gap: 20px; margin: 0 0 32px; }
+#rsvp .contact { flex: 1 1 220px; max-width: 280px; padding: 24px 16px; border: 1px solid currentColor; border-radius: 80px 80px 14px 14px; text-align: center; }
+#rsvp .contact h3 { margin: 0 0 6px; font: 500 1.7rem "Cormorant Garamond", Georgia, serif; }
+#rsvp .contact a { display: inline-block; padding: 8px; color: inherit; font-family: "Jost", sans-serif; letter-spacing: .04em; }
