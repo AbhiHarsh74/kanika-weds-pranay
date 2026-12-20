@@ -114,3 +114,59 @@ body { color: #fff6e8; }
   #rsvp .contacts { flex-direction: column; gap: 14px; }
   #rsvp .contact + .contact { border: 0; }
 }
+
+/* RSVP numbers: one per line */
+#rsvp .contact a { display: block; padding: 4px 8px; }
+#rsvp .contacts { align-items: flex-start; }
+
+/* Invitation download: an envelope that opens to reveal the card */
+#invitation { padding: 80px 16px 30px; }
+#invitation .wrap { text-align: center; background: radial-gradient(closest-side, rgba(8,18,34,.7), rgba(8,18,34,.4) 65%, transparent); padding: 56px 12px; }
+#invitation :is(h2) { color: #ffd98a; }
+#invitation .sub { color: #fff6e8; }
+.envelope { display: inline-flex; flex-direction: column; align-items: center; gap: 36px; margin-top: 120px; text-decoration: none; color: inherit; -webkit-tap-highlight-color: transparent; }
+.env { position: relative; display: block; width: min(300px, 78vw); aspect-ratio: 300 / 190; filter: drop-shadow(0 18px 24px rgba(0,0,0,.4)); }
+.env > span { position: absolute; display: block; }
+.env-back { inset: 0; background: #7d1d33; border-radius: 10px; }
+.env-letter {
+  left: 8%; right: 8%; top: 6%; height: 88%; z-index: 1; border-radius: 6px; padding: 16px 8px;
+  background: #fff6e8; color: #4a1a28; box-sizing: border-box; text-align: center;
+  display: flex !important; flex-direction: column; align-items: center; justify-content: flex-start; gap: 4px;
+  transition: transform .7s cubic-bezier(.3,.9,.3,1);
+}
+.env-letter small { font: 500 .62rem "Jost", sans-serif; letter-spacing: .25em; text-transform: uppercase; color: #a94f0b; }
+.env-letter b { font: 500 1.7rem/1.1 "Cormorant Garamond", serif; color: #4a0f22; }
+.env-letter i { width: 40px; height: 1px; background: #c9953c; margin: 6px 0; }
+.env-letter em { font: italic 500 1rem "Cormorant Garamond", serif; color: #7d1d33; }
+.env-front { inset: 0; z-index: 2; border-radius: 10px; background: linear-gradient(#a02a45, #8c2339); clip-path: polygon(0 0, 50% 55%, 100% 0, 100% 100%, 0 100%); }
+.env-flap {
+  left: 0; right: 0; top: 0; height: 58%; z-index: 3; background: #b03452; border-radius: 10px 10px 0 0;
+  clip-path: polygon(0 0, 100% 0, 50% 95%); transform-origin: top; transition: transform .6s ease, background .6s;
+}
+.env-seal {
+  left: 50%; top: 53%; z-index: 4; width: 46px; height: 46px; margin: -23px 0 0 -23px; border-radius: 50%;
+  display: grid !important; place-items: center; color: #7d1d33; font-size: 1.1rem;
+  background: radial-gradient(circle at 35% 30%, #fff0c2, #e8bd6a 55%, #b88427); box-shadow: 0 2px 8px rgba(0,0,0,.4);
+  transition: opacity .35s, transform .35s;
+}
+.env-cta {
+  padding: 14px 30px; border-radius: 40px; background: #e8bd6a; color: #2b1508; font: 500 1rem "Jost", sans-serif; letter-spacing: .03em;
+  box-shadow: 0 8px 22px rgba(0,0,0,.3); transition: transform .3s, box-shadow .3s;
+}
+.env-cta span { display: inline-block; margin-right: 6px; animation: nudge 1.6s ease-in-out infinite; }
+@keyframes nudge { 50% { transform: translateY(3px); } }
+
+.envelope:hover .env-letter, .envelope:focus-visible .env-letter { transform: translateY(-62%); }
+.envelope:hover .env-flap, .envelope:focus-visible .env-flap { transform: scaleY(-1); background: #8c2339; z-index: 0; }
+.envelope:hover .env-seal, .envelope:focus-visible .env-seal { opacity: 0; transform: scale(.4); }
+.envelope:hover .env-cta, .envelope:focus-visible .env-cta { transform: translateY(-3px); box-shadow: 0 12px 28px rgba(0,0,0,.4); }
+.envelope:focus-visible { outline: 2px solid #ffd98a; outline-offset: 12px; border-radius: 12px; }
+
+/* Touch screens have no hover, so the envelope is shown already open */
+@media (hover: none) {
+  .env-letter { transform: translateY(-48%); }
+  .env-flap { transform: scaleY(-1); background: #8c2339; z-index: 0; }
+  .env-seal { opacity: 0; }
+  .envelope { margin-top: 100px; }
+}
+@media (prefers-reduced-motion: reduce) { .env-cta span { animation: none; } .env-letter, .env-flap, .env-seal { transition: none; } }
