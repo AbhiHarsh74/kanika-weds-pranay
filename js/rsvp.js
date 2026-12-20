@@ -1,7 +1,7 @@
 (() => {
   const form = document.getElementById('rsvpForm');
   if (!form) return;
-  const NUMBER = '917014059560';               // WhatsApp number that receives RSVPs
+  const NUMBER = '+917014059560';               // WhatsApp number that receives RSVPs
   const nameEl = document.getElementById('rName');
   const guestsWrap = document.getElementById('rGuestsWrap');
 
