@@ -129,7 +129,7 @@
     <div class="wedding-timeline">
 
       <div class="timeline-item reveal">
-        <div class="timeline-node" aria-hidden="true">🥁</div>
+        <div class="timeline-node has-img" aria-hidden="true"><img src="icons/baraat.jpg" alt="" onerror="this.replaceWith('🐚')"></div>
         <div class="timeline-card">
           <span class="timeline-time">09:00 AM</span>
           <h3>Nikasi / Baraat</h3>
@@ -138,7 +138,7 @@
       </div>
 
       <div class="timeline-item reveal">
-        <div class="timeline-node" aria-hidden="true">🌸</div>
+        <div class="timeline-node has-img" aria-hidden="true"><img src="icons/welcome.jpg" alt="" onerror="this.replaceWith('🪔')"></div>
         <div class="timeline-card">
           <span class="timeline-time">11:00 AM</span>
           <h3>Baraat Swagat</h3>
@@ -147,7 +147,7 @@
       </div>
 
       <div class="timeline-item reveal">
-        <div class="timeline-node" aria-hidden="true">💐</div>
+        <div class="timeline-node has-img" aria-hidden="true"><img src="icons/varmala.png" alt="" onerror="this.replaceWith('💮')"></div>
         <div class="timeline-card">
           <span class="timeline-time">12:00 PM</span>
           <h3>Varmala</h3>
@@ -156,7 +156,7 @@
       </div>
 
       <div class="timeline-item reveal">
-        <div class="timeline-node" aria-hidden="true">✨</div>
+        <div class="timeline-node has-img" aria-hidden="true"><img src="icons/reception.jpg" alt="" onerror="this.replaceWith('🔱')"></div>
         <div class="timeline-card">
           <span class="timeline-time">12:15 PM</span>
           <h3>Reception</h3>
@@ -165,7 +165,7 @@
       </div>
 
       <div class="timeline-item reveal">
-        <div class="timeline-node" aria-hidden="true">🍽️</div>
+        <div class="timeline-node has-img" aria-hidden="true"><img src="icons/lunch.jpg" alt="" onerror="this.replaceWith('🍛')"></div>
         <div class="timeline-card">
           <span class="timeline-time">01:00 PM</span>
           <h3>Wedding Lunch</h3>
@@ -174,7 +174,7 @@
       </div>
 
       <div class="timeline-item reveal">
-        <div class="timeline-node" aria-hidden="true">🔥</div>
+        <div class="timeline-node has-img" aria-hidden="true"><img src="icons/phere.png" alt="" onerror="this.replaceWith('🔥')"></div>
         <div class="timeline-card">
           <span class="timeline-time">02:30 PM</span>
           <h3>Phere</h3>
@@ -199,7 +199,7 @@
   <div class="wrap">
     <h2 class="title reveal">Keep it with you</h2>
     <p class="sub reveal">Open our invitation card and save it, or share it with your family.</p>
-    <a class="envelope reveal" href="invitation/wedding invitation pranay & kanika.pdf" target="_blank" rel="noopener" aria-label="Open the wedding invitation PDF in a new tab">
+    <a class="envelope reveal" href="invitation/wedding%20invitation%20pranay%20%26%20kanika.pdf" target="_blank" rel="noopener" aria-label="Open the wedding invitation PDF in a new tab">
       <span class="env">
         <span class="env-back"></span>
         <span class="env-letter"><small>Wedding invitation</small><b>Kanika &amp; Pranay</b><i></i><em>31 · 01 · 2027</em></span>
@@ -267,10 +267,13 @@
         <a href="tel:+918947823159">Devashish (Devu)</a>
       </div>
     </div>
-    <div class="row reveal">
-      <a class="btn solid" href="https://wa.me/917014059560?text=Hi%21%20We%20will%20attend%20the%20wedding%20of%20Kanika%20and%20Pranay." target="_blank" rel="noopener">RSVP on WhatsApp</a>
-      <!-- <a class="btn" href="mailto:harshabhinandan74@gmail.com?subject=RSVP%20-%20Kanika%20and%20Pranay">RSVP by email</a> -->
-    </div>
+    <form class="rsvp-form reveal" id="rsvpForm" autocomplete="on">
+      <label class="f-label" for="rName">Your name</label>
+      <input id="rName" name="name" type="text" placeholder="e.g. Rahul Sharma" autocomplete="name" required maxlength="60">
+
+      <button class="btn solid" type="submit">Send RSVP on WhatsApp</button>
+      <p class="f-note">This opens WhatsApp with your reply ready to send.</p>
+    </form>
   </div>
 </section>
 
@@ -283,5 +286,6 @@
 <script src="js/main.js" defer></script>
 <script src="js/slideshow.js" defer></script>
 <script src="js/theme.js" defer></script>
+<script src="js/rsvp.js" defer></script>
 </body>
 </html>
