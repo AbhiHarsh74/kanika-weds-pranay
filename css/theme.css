@@ -1,4 +1,4 @@
-/* Shiv Parvati theme. Load last. */
+\/* Shiv Parvati theme. Load last. */
 html { background: #06263d !important; }
 body { background: transparent !important; }
 body { color: #fff6e8; }
@@ -209,3 +209,42 @@ body { color: #fff6e8; }
   #events .timeline-item::after { bottom: -20px; }
 }
 @media (prefers-reduced-motion: reduce) { #events .timeline-node::after { animation: none; } }
+
+/* Timeline medallion with a photo icon: the picture is locked inside the circle */
+#events .timeline-node.has-img { padding: 0; }
+#events .timeline-node.has-img img {
+  position: absolute; inset: 0; width: 100%; height: 100%; max-width: none;
+  border-radius: 50%; object-fit: cover; object-position: 50% 20%; display: block;
+}
+
+/* RSVP form */
+#rsvp .rsvp-form {
+  order: 1; width: min(420px, 100%); margin: 8px 0 44px; text-align: left;
+  display: flex; flex-direction: column; gap: 6px;
+}
+#rsvp .f-label { margin: 10px 0 2px; font: 500 .8rem "Jost", sans-serif; letter-spacing: .12em; text-transform: uppercase; color: #ffd98a; padding: 0; }
+#rsvp .f-label span { text-transform: none; letter-spacing: 0; opacity: .7; }
+#rsvp .rsvp-form :is(input[type=text], select) {
+  width: 100%; box-sizing: border-box; padding: 14px 16px; border-radius: 14px;
+  border: 1px solid rgba(232,189,106,.35); background: rgba(5,20,40,.6);
+  color: #fff6e8; font: 400 16px "Jost", sans-serif; outline: none; -webkit-appearance: none; appearance: none;
+  transition: border-color .25s, box-shadow .25s;
+}
+#rsvp .rsvp-form select { background-image: linear-gradient(45deg, transparent 50%, #e8bd6a 50%), linear-gradient(135deg, #e8bd6a 50%, transparent 50%); background-position: calc(100% - 22px) 50%, calc(100% - 16px) 50%; background-size: 6px 6px; background-repeat: no-repeat; }
+#rsvp .rsvp-form select option { color: #222; }
+#rsvp .rsvp-form ::placeholder { color: rgba(255,246,232,.5); }
+#rsvp .rsvp-form :is(input[type=text], select):focus { border-color: #e8bd6a; box-shadow: 0 0 0 3px rgba(232,189,106,.2); }
+#rsvp .f-choice { border: 0; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+#rsvp .f-choice .f-label { width: 100%; }
+#rsvp .f-choice label { flex: 1 1 150px; }
+#rsvp .f-choice input { position: absolute; opacity: 0; pointer-events: none; }
+#rsvp .f-choice span {
+  display: block; padding: 13px 12px; text-align: center; border-radius: 40px; cursor: pointer;
+  border: 1px solid rgba(232,189,106,.35); background: rgba(5,20,40,.6); color: #fff6e8; font: 400 .95rem "Jost", sans-serif;
+  transition: background .25s, color .25s;
+}
+#rsvp .f-choice input:checked + span { background: #e8bd6a; color: #2b1508; border-color: #e8bd6a; }
+#rsvp .f-choice input:focus-visible + span { outline: 2px solid #ffd98a; outline-offset: 2px; }
+#rsvp .rsvp-form [hidden] { display: none; }
+#rsvp .rsvp-form .btn { margin-top: 18px; width: 100%; cursor: pointer; font-size: 1rem; }
+#rsvp .f-note { margin: 8px 0 0; text-align: center; font-size: .8rem; opacity: .75; }
