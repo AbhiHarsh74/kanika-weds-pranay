@@ -154,7 +154,7 @@ body { color: #fff6e8; }
   box-shadow: 0 8px 22px rgba(0,0,0,.3); transition: transform .3s, box-shadow .3s;
 }
 .env-cta span { display: inline-block; margin-right: 6px; animation: nudge 1.6s ease-in-out infinite; }
-@keyframes nudge { 50% { transform: translateY(3px); } }
+@keyframes nudge { 50% { transform: translate(2px, -2px); } }
 
 .envelope:hover .env-letter, .envelope:focus-visible .env-letter { transform: translateY(-62%); }
 .envelope:hover .env-flap, .envelope:focus-visible .env-flap { transform: scaleY(-1); background: #8c2339; z-index: 0; }
@@ -170,3 +170,42 @@ body { color: #fff6e8; }
   .envelope { margin-top: 100px; }
 }
 @media (prefers-reduced-motion: reduce) { .env-cta span { animation: none; } .env-letter, .env-flap, .env-seal { transition: none; } }
+
+/* Timeline thread: very light */
+#events .wedding-timeline::before {
+  width: 1px;
+  background: linear-gradient(transparent, rgba(232,189,106,.28) 10%, rgba(232,189,106,.28) 90%, transparent);
+}
+@media (max-width: 640px) {
+  #events .wedding-timeline::before {
+    width: 0;
+    background: none;
+    border-left: 1px dotted rgba(232,189,106,.35);
+  }
+  #events .timeline-node { box-shadow: 0 0 14px rgba(232,189,106,.3); }
+}
+
+/* Timeline connections: a fine thread, diamond beads between events, and small links to each card */
+#events .timeline-item { position: relative; }
+#events .timeline-item::after {
+  content: ""; position: absolute; left: 50%; bottom: -21px; width: 7px; height: 7px;
+  margin-left: -3.5px; transform: rotate(45deg);
+  background: rgba(232,189,106,.85); box-shadow: 0 0 10px rgba(232,189,106,.6);
+}
+#events .timeline-node::after {            /* slowly turning dotted ring */
+  content: ""; position: absolute; inset: -8px; border-radius: 50%;
+  border: 1px dashed rgba(232,189,106,.5); animation: turn 40s linear infinite; pointer-events: none;
+}
+@keyframes turn { to { transform: rotate(360deg); } }
+#events .timeline-node::before {           /* link from medallion to its card */
+  content: ""; position: absolute; top: 50%; width: 20px; height: 1px; right: 100%;
+  background: linear-gradient(90deg, rgba(232,189,106,.15), rgba(232,189,106,.7));
+}
+#events .timeline-item:nth-child(even) .timeline-node::before {
+  right: auto; left: 100%; background: linear-gradient(270deg, rgba(232,189,106,.15), rgba(232,189,106,.7));
+}
+@media (max-width: 640px) {
+  #events .timeline-node::before { display: none; }
+  #events .timeline-item::after { bottom: -20px; }
+}
+@media (prefers-reduced-motion: reduce) { #events .timeline-node::after { animation: none; } }
