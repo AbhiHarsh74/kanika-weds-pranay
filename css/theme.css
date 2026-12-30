@@ -248,3 +248,6 @@ body { color: #fff6e8; }
 #rsvp .rsvp-form [hidden] { display: none; }
 #rsvp .rsvp-form .btn { margin-top: 18px; width: 100%; cursor: pointer; font-size: 1rem; }
 #rsvp .f-note { margin: 8px 0 0; text-align: center; font-size: .8rem; opacity: .75; }
+
+/* Two invitation cards side by side; they stack on narrow screens */
+.envelopes { display: flex; flex-wrap: wrap; justify-content: center; column-gap: 48px; }
