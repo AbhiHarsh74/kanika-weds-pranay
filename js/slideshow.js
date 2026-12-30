@@ -7,8 +7,8 @@
   const frame = host.parentElement;
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  const INTERVAL = 5000;   // ms between photos
-  const DURATION = 1600;   // ms for the crossfade
+  const INTERVAL = 2800;   // ms between photos
+  const DURATION = 1200;   // ms for the crossfade
   // Slow zoom (see .slide in style.css) drifts towards one of these points, kept high to favour faces.
   const ORIGINS = ['35% 30%', '65% 30%', '50% 25%', '50% 40%'];
 
